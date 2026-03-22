@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Touchless Tech | Control Center</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <div id="loginGate" class="auth-shell">
+        <div class="auth-card">
+            <p class="auth-kicker">Secure Access</p>
+            <h1>Gesture & Voice</h1>
+            <p class="auth-copy">Create your own account to use the gesture and voice interface, then sign in with the same password next time.</p>
+
+            <div class="auth-tabs">
+                <button id="showLoginTab" class="auth-tab active" type="button">Login</button>
+                <button id="showSignupTab" class="auth-tab" type="button">Sign Up</button>
+                <button id="showResetTab" class="auth-tab" type="button">Forgot Password</button>
+            </div>
+
+            <form id="mainLoginForm" class="auth-form">
+                <label for="loginIdentifier">Email or Username</label>
+                <input id="loginIdentifier" class="modern-input auth-input" type="text" placeholder="Enter email or username" required>
+                <label for="loginPassword">Password</label>
+                <input id="loginPassword" class="modern-input auth-input" type="password" placeholder="Enter password" required>
+                <button type="submit" class="action-btn auth-submit">Login</button>
+            </form>
+
+            <form id="signupForm" class="auth-form hidden">
+                <div class="auth-stepper">
+                    <span id="signupStepIndicator">Step 1 of 3</span>
+                </div>
+                <div class="auth-step active" data-step="1">
+                    <label for="signupEmail">Email</label>
+                    <input id="signupEmail" class="modern-input auth-input" type="email" placeholder="Enter email address" required>
+                    <label for="signupUsername">Username</label>
+                    <input id="signupUsername" class="modern-input auth-input" type="text" placeholder="Choose a username" required>
+                </div>
+                <div class="auth-step" data-step="2">
+                    <label for="signupPassword">Create Password</label>
+                    <input id="signupPassword" class="modern-input auth-input" type="password" placeholder="Create password" required>
+                    <label for="signupConfirmPassword">Confirm Password</label>
+                    <input id="signupConfirmPassword" class="modern-input auth-input" type="password" placeholder="Confirm password" required>
+                </div>
+                <div class="auth-step" data-step="3">
+                    <label for="securityQuestion">Security Question</label>
+                    <input id="securityQuestion" class="modern-input auth-input" type="text" placeholder="Example: What is your favorite color?" required>
+                    <label for="securityAnswer">Security Answer</label>
+                    <input id="securityAnswer" class="modern-input auth-input" type="text" placeholder="Enter your answer" required>
+                </div>
+                <div class="auth-nav">
+                    <button id="signupPrevBtn" type="button" class="action-btn secondary-btn auth-nav-btn hidden">Previous</button>
+                    <button id="signupNextBtn" type="button" class="action-btn auth-nav-btn">Next</button>
+                    <button id="signupSubmitBtn" type="submit" class="action-btn auth-nav-btn hidden">Create Account</button>
+                </div>
+            </form>
+
+            <form id="resetForm" class="auth-form hidden">
+                <div class="auth-stepper">
+                    <span id="resetStepIndicator">Step 1 of 2</span>
+                </div>
+                <div class="auth-step active" data-step="1">
+                    <label for="resetIdentifier">Email or Username</label>
+                    <input id="resetIdentifier" class="modern-input auth-input" type="text" placeholder="Enter email or username" required>
+                    <p id="resetSecurityPrompt" class="auth-hint">Enter your email or username to see your security question.</p>
+                    <label for="resetSecurityAnswer">Security Answer</label>
+                    <input id="resetSecurityAnswer" class="modern-input auth-input" type="text" placeholder="Answer your security question" required>
+                </div>
+                <div class="auth-step" data-step="2">
+                    <label for="resetNewPassword">New Password</label>
+                    <input id="resetNewPassword" class="modern-input auth-input" type="password" placeholder="Create new password" required>
+                    <label for="resetConfirmPassword">Confirm New Password</label>
+                    <input id="resetConfirmPassword" class="modern-input auth-input" type="password" placeholder="Confirm new password" required>
+                </div>
+                <div class="auth-nav">
+                    <button id="resetPrevBtn" type="button" class="action-btn secondary-btn auth-nav-btn hidden">Previous</button>
+                    <button id="resetNextBtn" type="button" class="action-btn auth-nav-btn">Next</button>
+                    <button id="resetSubmitBtn" type="submit" class="action-btn auth-nav-btn hidden">Reset Password</button>
+                </div>
+            </form>
+
+            <p id="mainLoginHint" class="auth-hint">Create an account first if you are a new user.</p>
+        </div>
+    </div>
+
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="logo">Touchless<span>Tech</span></div>
+            <nav>
+                <button class="nav-item active" data-section="home">Dashboard</button>
+                <button class="nav-item" data-section="commands">Command List</button>
+                <button class="nav-item" data-section="about">About System</button>
+                <button class="nav-item" data-section="feedback">User Feedback</button>
+                <a class="nav-item nav-link" href="admin.html">Feedback Dashboard</a>
+            </nav>
+            <div class="system-status">
+                <div class="status-dot" id="status-dot"></div>
+                <span id="status-text">System Idle</span>
+            </div>
+            <div class="sidebar-actions">
+                <button id="logoutBtn" class="action-btn danger-btn" type="button">Logout</button>
+            </div>
+        </aside>
+
+        <main class="content">
+            <div id="notification-toast" class="toast">Command Received!</div>
+            <button id="themeToggleBtn" class="theme-toggle" type="button" aria-label="Toggle dark and light mode">🌙</button>
+
+            <section id="home" class="page active">
+                <header>
+                    <h1>Smart Interface</h1>
+                    <p>Control your experience via Voice and Motion.</p>
+                </header>
+
+                <div class="dashboard-grid">
+                    <div class="glass-panel video-panel">
+                        <video id="webcam" autoplay playsinline></video>
+                        <canvas id="output_canvas"></canvas>
+                        <div class="overlay-data">
+                            <span id="gesture-label">No Gesture</span>
+                        </div>
+                    </div>
+
+                    <div class="glass-panel info-panel">
+                        <h3>Active Listeners</h3>
+                        <div class="btn-group">
+                            <button id="camBtn" class="action-btn">▶ Start Camera</button>
+                            <button id="voiceBtn" class="action-btn">▶ Start Voice</button>
+                        </div>
+                        <div class="transcript-area">
+                            <label>Live Transcript</label>
+                            <div id="voice-out" class="typewriter">Waiting for speech...</div>
+                            <div id="assistantResponse" class="assistant-response hidden">
+                                <div id="assistantMessage" class="assistant-message"></div>
+                            </div>
+                            <div id="loveResponse" class="love-response hidden">
+                                <div id="loveMessage" class="love-message"></div>
+                                <div class="heart-wrap">
+                                    <div class="heart"></div>
+                                </div>
+                            </div>
+                            <div id="command-result" class="command-result"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="commands" class="page">
+                <div class="glass-panel">
+                    <h2>📖 Complete Command Dictionary</h2>
+                    
+                    <h3 style="color: var(--secondary); margin-top: 30px; margin-bottom: 15px;">🎙️ Voice Commands</h3>
+                    <div class="command-grid">
+                        <div class="cmd-card"><span>"Scroll Down/Up/Left/Right"</span><p>Directional scrolling</p></div>
+                        <div class="cmd-card"><span>"Page Up/Down"</span><p>Half-page scrolling</p></div>
+                        <div class="cmd-card"><span>"Go Home/Dashboard"</span><p>Opens Dashboard</p></div>
+                        <div class="cmd-card"><span>"Open Commands/About/Feedback"</span><p>Navigate sections</p></div>
+                        <div class="cmd-card"><span>"Next/Previous Section"</span><p>Navigate between sections</p></div>
+                        <div class="cmd-card"><span>"Dark Mode"</span><p>Toggle dark theme</p></div>
+                        <div class="cmd-card"><span>"Zoom In/Out"</span><p>Magnify/reduce content</p></div>
+                        <div class="cmd-card"><span>"Full Screen"</span><p>Enter fullscreen mode</p></div>
+                        <div class="cmd-card"><span>"Go Top/Bottom"</span><p>Jump to page positions</p></div>
+                        <div class="cmd-card"><span>"Refresh/Restart"</span><p>Reload the page</p></div>
+                        <div class="cmd-card"><span>"Start/Stop Camera/Voice"</span><p>Control system features</p></div>
+                        <div class="cmd-card"><span>"Clear Transcript"</span><p>Clear voice transcript</p></div>
+                        <div class="cmd-card"><span>"Hello/Goodbye"</span><p>Social interactions</p></div>
+                        <div class="cmd-card"><span>"Time/Date"</span><p>Get current time/date</p></div>
+                        <div class="cmd-card"><span>"Help Me/Emergency"</span><p>Request assistance</p></div>
+                        <div class="cmd-card"><span>"Yes/No"</span><p>Confirm/cancel actions</p></div>
+                        <div class="cmd-card"><span>"Attention"</span><p>Draw attention</p></div>
+                        <div class="cmd-card"><span>"Open YouTube/Google/Gmail"</span><p>Open popular websites</p></div>
+                        <div class="cmd-card"><span>"Open WhatsApp/Facebook/Instagram"</span><p>Open social platforms</p></div>
+                    </div>
+
+                    <h3 style="color: var(--primary); margin-top: 30px; margin-bottom: 15px;">🤖 Gesture Commands</h3>
+                    <div class="command-grid">
+                        <div class="cmd-card"><span>Fist ✊</span><p>Scroll Down</p></div>
+                        <div class="cmd-card"><span>Peace ✌️</span><p>Scroll Up</p></div>
+                        <div class="cmd-card"><span>Open Hand ✋</span><p>Open Google</p></div>
+                        <div class="cmd-card"><span>Little Finger 🤙</span><p>Open Dashboard</p></div>
+                        <div class="cmd-card"><span>Thumbs Up 👍</span><p>Open WhatsApp</p></div>
+                        <div class="cmd-card"><span>Thumbs Down 👎</span><p>Open Instagram</p></div>
+                        <div class="cmd-card"><span>Point 👉</span><p>Open Gmail</p></div>
+                        <div class="cmd-card"><span>Crossed Fingers 🤞</span><p>Refresh Page</p></div>
+                        <div class="cmd-card"><span>Rock Sign 🤘</span><p>Open YouTube</p></div>
+                        <div class="cmd-card"><span>ILY Sign 🤟</span><p>Show Love Response</p></div>
+                        <div class="cmd-card"><span>Three ✌️</span><p>Open Commands</p></div>
+                        <div class="cmd-card"><span>Four 🤞</span><p>Toggle Dark/Light Mode</p></div>
+                        <div class="cmd-card"><span>Two Thumbs Up 👍👍</span><p>Open Feedback & Auto Submit 5 Stars</p></div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="about" class="page">
+                <div class="glass-panel">
+                    <h2>📱 About Touchless Tech</h2>
+                    <p><strong>Touchless Tech (Gesture Voice System)</strong> is a modern touchless navigation interface that lets users control apps and pages using hand gestures and voice commands. Built with MediaPipe for real-time hand tracking and the Web Speech API for voice recognition, it enables seamless interaction without touch.</p>
+                    
+                    <h3 style="color: var(--secondary); margin-top: 20px;">✨ Key Features</h3>
+                    <div class="command-grid">
+                        <div class="cmd-card"><span>🤖 12 Gestures</span><p>Real-time hand gesture detection</p></div>
+                        <div class="cmd-card"><span>🎤 30+ Commands</span><p>Voice commands for control</p></div>
+                        <div class="cmd-card"><span>🎨 Glassmorphism UI</span><p>Modern design with animations</p></div>
+                        <div class="cmd-card"><span>🌙 Dark Mode</span><p>Theme toggle support</p></div>
+                        <div class="cmd-card"><span>🔍 Zoom & Fullscreen</span><p>Responsive view controls</p></div>
+                        <div class="cmd-card"><span>⚡ Low Latency</span><p>Fast gesture recognition</p></div>
+                    </div>
+
+                    <h3 style="color: var(--secondary); margin-top: 20px;">🎯 Use Cases</h3>
+                    <div class="command-grid">
+                        <div class="cmd-card"><span>♿ Accessibility</span><p>For users with limited mobility</p></div>
+                        <div class="cmd-card"><span>🎮 Gaming</span><p>Hands-free entertainment</p></div>
+                        <div class="cmd-card"><span>🏠 Smart Home</span><p>Voice and gesture control</p></div>
+                        <div class="cmd-card"><span>🏥 Medical</span><p>Rehabilitation applications</p></div>
+                        <div class="cmd-card"><span>📚 Education</span><p>Interactive learning tools</p></div>
+                    </div>
+
+                    <h3 style="color: var(--secondary); margin-top: 20px;">🛠️ Technology Stack</h3>
+                    <div class="command-grid">
+                        <div class="cmd-card"><span>💻 Frontend</span><p>HTML5, CSS3, JavaScript</p></div>
+                        <div class="cmd-card"><span>🤖 AI/ML</span><p>MediaPipe Hands</p></div>
+                        <div class="cmd-card"><span>🎙️ Voice</span><p>Web Speech API</p></div>
+                        <div class="cmd-card"><span>🌐 Browser APIs</span><p>getUserMedia, Fullscreen</p></div>
+                    </div>
+
+                    <p style="margin-top: 20px; color: #888;"><strong>Version:</strong> 1.0 | <strong>Last Updated:</strong> March 2026 | <strong>Status:</strong> Active Development</p>
+                </div>
+            </section>
+            
+            <section id="feedback" class="page">
+                <div class="glass-panel">
+                    <h2>💬 User Feedback</h2>
+                    <div class="rating-container">
+                        <label for="starRating">How would you rate your experience?</label>
+                        <div class="star-rating" id="starRating" role="slider" aria-label="Star rating" aria-valuemin="1" aria-valuemax="5" aria-valuenow="0">
+                            <span data-value="1">☆</span>
+                            <span data-value="2">☆</span>
+                            <span data-value="3">☆</span>
+                            <span data-value="4">☆</span>
+                            <span data-value="5">☆</span>
+                        </div>
+                        <div id="ratingLabel" class="rating-label">No rating yet</div>
+                    </div>
+                    <textarea id="feedbackText" class="modern-input" placeholder="Share your thoughts, suggestions, or issues..."></textarea>
+                    <button class="action-btn" onclick="sendFeedback()">📤 Send Report</button>
+                    <p class="helper-copy">Feedback is stored securely in your browser and can be reviewed from the separate dashboard.</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+    
+</body>
+</html>
